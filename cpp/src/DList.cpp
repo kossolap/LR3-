@@ -198,6 +198,50 @@ bool DList::remove(const std::string& value) {
     return true;
 }
 
+bool DList::removeBefore(const std::string& target) {
+    Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        current = current->next;
+    }
+    if (current == nullptr || current->prev == nullptr) {
+        return false;
+    }
+    Node* victim = current->prev;
+    if (victim == head_) {
+        popFront();
+    } else if (victim == tail_) {
+        popBack();
+    } else {
+        victim->prev->next = victim->next;
+        victim->next->prev = victim->prev;
+        delete victim;
+        --size_;
+    }
+    return true;
+}
+
+bool DList::removeAfter(const std::string& target) {
+    Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        current = current->next;
+    }
+    if (current == nullptr || current->next == nullptr) {
+        return false;
+    }
+    Node* victim = current->next;
+    if (victim == head_) {
+        popFront();
+    } else if (victim == tail_) {
+        popBack();
+    } else {
+        victim->prev->next = victim->next;
+        victim->next->prev = victim->prev;
+        delete victim;
+        --size_;
+    }
+    return true;
+}
+
 bool DList::contains(const std::string& value) const {
     Node* current = head_;
 

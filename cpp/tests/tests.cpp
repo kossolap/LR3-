@@ -843,3 +843,31 @@ TEST_CASE("List toVector on empty list", "[list]") {
 
     REQUIRE(list.toVector() == std::vector<std::string>{"A"});
 }
+
+TEST_CASE("DList removes neighbors of target", "[dlist]") {
+    DList list;
+    REQUIRE_FALSE(list.removeBefore("B"));
+    REQUIRE_FALSE(list.removeAfter("B"));
+    for (const auto* value : {"A", "B", "C", "D", "B", "E"}) {
+        list.pushBack(value);
+    }
+    REQUIRE_FALSE(list.removeBefore("A"));
+    REQUIRE_FALSE(list.removeAfter("E"));
+    REQUIRE_FALSE(list.removeBefore("missing"));
+    REQUIRE_FALSE(list.removeAfter("missing"));
+    REQUIRE(list.removeAfter("B"));
+    REQUIRE((list.toVector() == std::vector<std::string>{"A", "B", "D", "B", "E"}));
+    REQUIRE(list.removeBefore("D"));
+    REQUIRE((list.toVector() == std::vector<std::string>{"A", "D", "B", "E"}));
+    REQUIRE(list.removeBefore("D"));
+    REQUIRE(list.removeAfter("B"));
+    REQUIRE((list.toVector() == std::vector<std::string>{"D", "B"}));
+    REQUIRE((list.toReverseVector() == std::vector<std::string>{"B", "D"}));
+    REQUIRE(list.size() == 2);
+    REQUIRE(list.front() == "D");
+    REQUIRE(list.back() == "B");
+    REQUIRE(list.removeAfter("D"));
+    REQUIRE_FALSE(list.removeBefore("D"));
+    REQUIRE_FALSE(list.removeAfter("D"));
+    REQUIRE(list.size() == 1);
+}

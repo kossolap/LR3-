@@ -75,6 +75,20 @@ BOOST_AUTO_TEST_CASE(DoubleLinkedListTest) {
     BOOST_CHECK(list.empty());
 }
 
+BOOST_AUTO_TEST_CASE(DoubleLinkedListRemoveNeighborsTest) {
+    DList list;
+    list.pushBack("A");
+    list.pushBack("B");
+    list.pushBack("C");
+    BOOST_CHECK(list.removeBefore("B"));
+    BOOST_CHECK(list.removeAfter("B"));
+    BOOST_CHECK(list.size() == 1U);
+    BOOST_CHECK(list.front() == "B");
+    BOOST_CHECK(list.back() == "B");
+    BOOST_CHECK(!list.removeBefore("B"));
+    BOOST_CHECK(!list.removeAfter("B"));
+}
+
 BOOST_AUTO_TEST_CASE(QueueTest) {
     Queue queue;
     queue.push("A");

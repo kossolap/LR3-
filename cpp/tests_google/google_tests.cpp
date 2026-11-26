@@ -74,6 +74,20 @@ TEST(DoubleLinkedListGoogleTest, Operations) {
     EXPECT_TRUE(list.empty());
 }
 
+TEST(DoubleLinkedListGoogleTest, RemoveNeighbors) {
+    DList list;
+    list.pushBack("A");
+    list.pushBack("B");
+    list.pushBack("C");
+    EXPECT_TRUE(list.removeBefore("B"));
+    EXPECT_TRUE(list.removeAfter("B"));
+    EXPECT_TRUE(list.size() == 1U);
+    EXPECT_TRUE(list.front() == "B");
+    EXPECT_TRUE(list.back() == "B");
+    EXPECT_TRUE(!list.removeBefore("B"));
+    EXPECT_TRUE(!list.removeAfter("B"));
+}
+
 TEST(QueueGoogleTest, Operations) {
     Queue queue;
     queue.push("A");

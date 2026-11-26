@@ -40,6 +40,8 @@ class DList {
     void popBack();
 
     bool remove(const std::string& value);
+    bool removeBefore(const std::string& target);
+    bool removeAfter(const std::string& target);
     bool contains(const std::string& value) const;
 
     std::string front() const;
