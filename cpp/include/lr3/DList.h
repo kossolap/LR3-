@@ -42,6 +42,8 @@ class DList {
     bool remove(const std::string& value);
     bool removeBefore(const std::string& target);
     bool removeAfter(const std::string& target);
+    std::vector<std::string> getBefore(const std::string& target) const;
+    std::vector<std::string> getAfter(const std::string& target) const;
     bool contains(const std::string& value) const;
 
     std::string front() const;

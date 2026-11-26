@@ -242,6 +242,30 @@ bool DList::removeAfter(const std::string& target) {
     return true;
 }
 
+std::vector<std::string> DList::getBefore(const std::string& target) const {
+    std::vector<std::string> result;
+    const Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        result.push_back(current->data);
+        current = current->next;
+    }
+    return current == nullptr ? std::vector<std::string>{} : result;
+}
+
+std::vector<std::string> DList::getAfter(const std::string& target) const {
+    const Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        current = current->next;
+    }
+    std::vector<std::string> result;
+    if (current != nullptr) {
+        for (current = current->next; current != nullptr; current = current->next) {
+            result.push_back(current->data);
+        }
+    }
+    return result;
+}
+
 bool DList::contains(const std::string& value) const {
     Node* current = head_;
 

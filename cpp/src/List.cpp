@@ -204,6 +204,70 @@ bool List::remove(const std::string& value) {
     return true;
 }
 
+bool List::removeBefore(const std::string& target) {
+    Node* previousPrevious = nullptr;
+    Node* previous = nullptr;
+    Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        previousPrevious = previous;
+        previous = current;
+        current = current->next;
+    }
+    if (current == nullptr || previous == nullptr) {
+        return false;
+    }
+    if (previousPrevious == nullptr) {
+        popFront();
+    } else {
+        previousPrevious->next = current;
+        delete previous;
+        --size_;
+    }
+    return true;
+}
+
+bool List::removeAfter(const std::string& target) {
+    Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        current = current->next;
+    }
+    if (current == nullptr || current->next == nullptr) {
+        return false;
+    }
+    Node* victim = current->next;
+    current->next = victim->next;
+    if (victim == tail_) {
+        tail_ = current;
+    }
+    delete victim;
+    --size_;
+    return true;
+}
+
+std::vector<std::string> List::getBefore(const std::string& target) const {
+    std::vector<std::string> result;
+    const Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        result.push_back(current->data);
+        current = current->next;
+    }
+    return current == nullptr ? std::vector<std::string>{} : result;
+}
+
+std::vector<std::string> List::getAfter(const std::string& target) const {
+    const Node* current = head_;
+    while (current != nullptr && current->data != target) {
+        current = current->next;
+    }
+    std::vector<std::string> result;
+    if (current != nullptr) {
+        for (current = current->next; current != nullptr; current = current->next) {
+            result.push_back(current->data);
+        }
+    }
+    return result;
+}
+
 bool List::contains(const std::string& value) const {
     Node* current = head_;
 

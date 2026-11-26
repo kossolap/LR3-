@@ -871,3 +871,70 @@ TEST_CASE("DList removes neighbors of target", "[dlist]") {
     REQUIRE_FALSE(list.removeAfter("D"));
     REQUIRE(list.size() == 1);
 }
+
+TEST_CASE("List removes neighbors of target", "[list]") {
+    lr3::List list;
+    REQUIRE_FALSE(list.removeBefore("B"));
+    REQUIRE_FALSE(list.removeAfter("B"));
+    for (const auto* value : {"A", "B", "C", "D", "B", "E"}) {
+        list.pushBack(value);
+    }
+    REQUIRE_FALSE(list.removeBefore("A"));
+    REQUIRE_FALSE(list.removeAfter("E"));
+    REQUIRE_FALSE(list.removeBefore("missing"));
+    REQUIRE_FALSE(list.removeAfter("missing"));
+    REQUIRE(list.removeAfter("B"));
+    REQUIRE((list.toVector() == std::vector<std::string>{"A", "B", "D", "B", "E"}));
+    REQUIRE(list.removeBefore("D"));
+    REQUIRE(list.removeBefore("D"));
+    REQUIRE(list.removeAfter("B"));
+    REQUIRE((list.toVector() == std::vector<std::string>{"D", "B"}));
+    REQUIRE(list.size() == 2);
+    REQUIRE(list.front() == "D");
+    REQUIRE(list.back() == "B");
+    REQUIRE(list.removeAfter("D"));
+    REQUIRE_FALSE(list.removeAfter("D"));
+    REQUIRE_FALSE(list.removeBefore("D"));
+    REQUIRE(list.size() == 1);
+    REQUIRE(list.back() == "D");
+}
+
+TEST_CASE("List reads values before and after target", "[list]") {
+    lr3::List list;
+    REQUIRE(list.getBefore("B").empty());
+    REQUIRE(list.getAfter("B").empty());
+    for (const auto* value : {"A", "B", "C", "B"}) {
+        list.pushBack(value);
+    }
+    REQUIRE((list.getBefore("B") == std::vector<std::string>{"A"}));
+    REQUIRE((list.getAfter("B") == std::vector<std::string>{"C", "B"}));
+    REQUIRE(list.getBefore("A").empty());
+    REQUIRE(list.getBefore("missing").empty());
+    REQUIRE(list.getAfter("missing").empty());
+}
+
+TEST_CASE("DList reads values before and after target", "[dlist]") {
+    lr3::DList list;
+    REQUIRE(list.getBefore("B").empty());
+    REQUIRE(list.getAfter("B").empty());
+    for (const auto* value : {"A", "B", "C", "B"}) {
+        list.pushBack(value);
+    }
+    REQUIRE((list.getBefore("B") == std::vector<std::string>{"A"}));
+    REQUIRE((list.getAfter("B") == std::vector<std::string>{"C", "B"}));
+    REQUIRE(list.getBefore("A").empty());
+    REQUIRE(list.getBefore("missing").empty());
+    REQUIRE(list.getAfter("missing").empty());
+}
+
+TEST_CASE("AVLTree traversal orders", "[avl]") {
+    lr3::AVLTree tree;
+    REQUIRE(tree.preOrder().empty());
+    REQUIRE(tree.postOrder().empty());
+    for (const auto* value : {"D", "B", "F", "A", "C", "E", "G"}) {
+        tree.insert(value);
+    }
+    REQUIRE((tree.toVector() == std::vector<std::string>{"A", "B", "C", "D", "E", "F", "G"}));
+    REQUIRE((tree.preOrder() == std::vector<std::string>{"D", "B", "A", "C", "F", "E", "G"}));
+    REQUIRE((tree.postOrder() == std::vector<std::string>{"A", "C", "B", "E", "G", "F", "D"}));
+}

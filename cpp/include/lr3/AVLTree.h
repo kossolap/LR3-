@@ -37,6 +37,8 @@ class AVLTree {
 
     bool contains(Node* node, const std::string& key) const;
     void inOrder(Node* node, std::vector<std::string>& result) const;
+    void preOrder(const Node* node, std::vector<std::string>& result) const;
+    void postOrder(const Node* node, std::vector<std::string>& result) const;
     void destroy(Node* node) noexcept;
     Node* clone(Node* node);
 
@@ -56,6 +58,8 @@ class AVLTree {
 
     void clear() noexcept;
     std::vector<std::string> toVector() const;
+    std::vector<std::string> preOrder() const;
+    std::vector<std::string> postOrder() const;
 };
 
 }

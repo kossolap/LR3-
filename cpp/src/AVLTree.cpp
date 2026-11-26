@@ -220,6 +220,36 @@ std::vector<std::string> AVLTree::toVector() const {
     return result;
 }
 
+void AVLTree::preOrder(const Node* node, std::vector<std::string>& result) const {
+    if (node == nullptr) {
+        return;
+    }
+    result.push_back(node->key);
+    preOrder(node->left, result);
+    preOrder(node->right, result);
+}
+
+void AVLTree::postOrder(const Node* node, std::vector<std::string>& result) const {
+    if (node == nullptr) {
+        return;
+    }
+    postOrder(node->left, result);
+    postOrder(node->right, result);
+    result.push_back(node->key);
+}
+
+std::vector<std::string> AVLTree::preOrder() const {
+    std::vector<std::string> result;
+    preOrder(root_, result);
+    return result;
+}
+
+std::vector<std::string> AVLTree::postOrder() const {
+    std::vector<std::string> result;
+    postOrder(root_, result);
+    return result;
+}
+
 void AVLTree::destroy(Node* node) noexcept {
     if (node == nullptr) {
         return;
