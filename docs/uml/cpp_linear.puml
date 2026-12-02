@@ -1,0 +1,68 @@
+@startuml
+title Линейные структуры данных C++
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class Array {
+    - data_
+    - size_: size_t
+    - capacity_: size_t
+    + pushBack()
+    + insert()
+    + erase()
+    + at()
+    + set()
+    + size()
+}
+
+class List {
+    - head_: Node*
+    - tail_: Node*
+    - size_: size_t
+    + pushFront()
+    + pushBack()
+    + popFront()
+    + popBack()
+    + insertBefore()
+    + insertAfter()
+    + remove()
+    + removeBefore()
+    + removeAfter()
+    + getBefore()
+    + getAfter()
+}
+
+class DList {
+    - head_: Node*
+    - tail_: Node*
+    - size_: size_t
+    + pushFront()
+    + pushBack()
+    + popFront()
+    + popBack()
+    + insertBefore()
+    + insertAfter()
+    + remove()
+    + removeBefore()
+    + removeAfter()
+    + getBefore()
+    + getAfter()
+    + toReverseVector()
+}
+
+class "List::Node" as ListNode
+class "DList::Node" as DListNode
+
+List "1" *-right- "0..*" ListNode
+DList "1" *-right- "0..*" DListNode
+
+Array -[hidden]down-> List
+List -[hidden]down-> DList
+
+@enduml

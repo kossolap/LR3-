@@ -1,0 +1,59 @@
+@startuml
+title Сериализация C++
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class Serialization <<utility>> {
+    .. Binary ..
+    + saveBinary()
+    + loadBinary()
+    + loadBinaryData()
+    .. JSON ..
+    + saveText()
+    + loadTextData()
+}
+
+class "Serialization::Data" as Data {
+    + arrayCapacity
+    + array
+    + list
+    + doubleList
+    + queue
+    + stack
+    + hashCapacity
+    + hashTable
+    + avlTree
+}
+
+class Array
+class List
+class DList
+class Queue
+class Stack
+class HashTable
+class AVLTree
+
+Serialization ..down> Data : сериализует
+
+Data ..right> Array
+Data ..right> List
+Data ..right> DList
+Data ..right> Queue
+Data ..right> Stack
+Data ..right> HashTable
+Data ..right> AVLTree
+
+Array -[hidden]down-> List
+List -[hidden]down-> DList
+DList -[hidden]down-> Queue
+Queue -[hidden]down-> Stack
+Stack -[hidden]down-> HashTable
+HashTable -[hidden]down-> AVLTree
+
+@enduml

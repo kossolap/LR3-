@@ -1,0 +1,85 @@
+@startuml
+title Структуры данных Go
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class Queue <<struct>> {
+    - head: *qNode
+    - tail: *qNode
+    + Push()
+    + Pop()
+    + Size()
+    + Get()
+}
+
+class Stack <<struct>> {
+    - head: *sNode
+    + Push()
+    + Pop()
+    + Size()
+    + Get()
+}
+
+class HashTable <<struct>> {
+    - table: []hashEntry
+    - size: int
+    + Insert()
+    + Remove()
+    + Get()
+    + Contains()
+    + Capacity()
+    - primaryHash()
+    - secondaryHash()
+}
+
+class AVLTree <<struct>> {
+    - root: *avlNode
+    - size: int
+    + Insert()
+    + Remove()
+    + Find()
+    + Inorder()
+    + Preorder()
+    + Postorder()
+    + Validate()
+}
+
+class qNode <<private>> {
+    - data: string
+    - next: *qNode
+}
+
+class sNode <<private>> {
+    - data: string
+    - next: *sNode
+}
+
+class hashEntry <<private>> {
+    - key: int
+    - value: string
+    - state: uint8
+}
+
+class avlNode <<private>> {
+    - key: int
+    - left: *avlNode
+    - right: *avlNode
+    - height: int
+}
+
+Queue "1" *-right- "0..*" qNode
+Stack "1" *-right- "0..*" sNode
+HashTable "1" *-right- "0..*" hashEntry
+AVLTree "1" *-right- "0..*" avlNode
+
+Queue -[hidden]down-> Stack
+Stack -[hidden]down-> HashTable
+HashTable -[hidden]down-> AVLTree
+
+@enduml

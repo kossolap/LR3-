@@ -1,0 +1,74 @@
+@startuml
+title Линейные структуры данных Go
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class Array <<struct>> {
+    - data: []string
+    + PushBack()
+    + Insert()
+    + RemoveAt()
+    + Set()
+    + GetAt()
+    + Size()
+}
+
+class LinkedList <<struct>> {
+    - head: *fNode
+    - tail: *fNode
+    + PushFront()
+    + PushBack()
+    + PopFront()
+    + PopBack()
+    + InsertBeforeValue()
+    + InsertAfterValue()
+    + RemoveValue()
+    + RemoveBeforeValue()
+    + RemoveAfterValue()
+    + GetBeforeValue()
+    + GetAfterValue()
+    + Find()
+}
+
+class DoubleLinkedList <<struct>> {
+    - head: *dNode
+    - tail: *dNode
+    + PushFront()
+    + PushBack()
+    + PopFront()
+    + PopBack()
+    + InsertBeforeValue()
+    + InsertAfterValue()
+    + RemoveValue()
+    + RemoveBeforeValue()
+    + RemoveAfterValue()
+    + GetBeforeValue()
+    + GetAfterValue()
+    + GetReverse()
+    + Find()
+}
+
+class fNode <<private>> {
+    - data: string
+    - next: *fNode
+}
+
+class dNode <<private>> {
+    - data: string
+    - next: *dNode
+    - prev: *dNode
+}
+
+LinkedList "1" *-right- "0..*" fNode
+DoubleLinkedList "1" *-right- "0..*" dNode
+
+Array -[hidden]down-> LinkedList
+LinkedList -[hidden]down-> DoubleLinkedList
+
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+title Структуры данных C++
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class Queue {
+    - front_: Node*
+    - rear_: Node*
+    - size_: size_t
+    + push()
+    + pop()
+    + front()
+    + back()
+    + size()
+}
+
+class Stack {
+    - top_: Node*
+    - size_: size_t
+    + push()
+    + pop()
+    + top()
+    + size()
+}
+
+class HashTable {
+    - table_: vector<Entry>
+    - size_: size_t
+    + insert()
+    + remove()
+    + contains()
+    + get()
+    + size()
+    + capacity()
+}
+
+class AVLTree {
+    - root_: Node*
+    - size_: size_t
+    + insert()
+    + remove()
+    + contains()
+    + height()
+    + toVector()
+    + preOrder()
+    + postOrder()
+}
+
+class "Queue::Node" as QueueNode
+class "Stack::Node" as StackNode
+class "HashTable::Entry" as HashEntry
+class "AVLTree::Node" as AVLNode
+
+Queue "1" *-right- "0..*" QueueNode
+Stack "1" *-right- "0..*" StackNode
+HashTable "1" *-right- "0..*" HashEntry
+AVLTree "1" *-right- "0..*" AVLNode
+
+Queue -[hidden]down-> Stack
+Stack -[hidden]down-> HashTable
+HashTable -[hidden]down-> AVLTree
+
+@enduml

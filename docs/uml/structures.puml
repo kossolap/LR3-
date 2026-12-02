@@ -1,7 +1,15 @@
 @startuml
 title Обобщённая UML-диаграмма
-hide empty members
+
+top to bottom direction
 skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class "Сериализация" as Serialization
 class "Массив" as Array
 class "Односвязный список" as List
 class "Двусвязный список" as DList
@@ -9,12 +17,20 @@ class "Очередь" as Queue
 class "Стек" as Stack
 class "Хеш-таблица" as HashTable
 class "АВЛ-дерево" as AVLTree
-class "Сериализация" as Serialization
-Serialization ..> Array
-Serialization ..> List
-Serialization ..> DList
-Serialization ..> Queue
-Serialization ..> Stack
-Serialization ..> HashTable
-Serialization ..> AVLTree
+
+Serialization ..right> Array
+Serialization ..right> List
+Serialization ..right> DList
+Serialization ..right> Queue
+Serialization ..right> Stack
+Serialization ..right> HashTable
+Serialization ..right> AVLTree
+
+Array -[hidden]down-> List
+List -[hidden]down-> DList
+DList -[hidden]down-> Queue
+Queue -[hidden]down-> Stack
+Stack -[hidden]down-> HashTable
+HashTable -[hidden]down-> AVLTree
+
 @enduml

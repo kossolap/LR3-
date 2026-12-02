@@ -1,0 +1,76 @@
+@startuml
+title Сериализация Go
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 18
+skinparam nodesep 20
+skinparam ranksep 20
+hide empty members
+
+class SerializationFunctions <<package functions>> {
+    .. JSON ..
+    + Serialize()
+    + Deserialize()
+    .. Binary ..
+    + SerializeBinary()
+    + DeserializeBinary()
+}
+
+class document <<internal>> {
+    + Version
+    + Array
+    + List
+    + DoubleList
+    + Queue
+    + Stack
+    + HashCapacity
+    + HashEntries
+    + AVLKeys
+}
+
+class hashEntry <<internal>> {
+    + Key: int
+    + Value: string
+}
+
+class Data <<struct>> {
+    + Array
+    + List
+    + DList
+    + Queue
+    + Stack
+    + HashTable
+    + AVLTree
+}
+
+class Array
+class LinkedList
+class DoubleLinkedList
+class Queue
+class Stack
+class HashTable
+class AVLTree
+
+SerializationFunctions ..down> document : JSON
+SerializationFunctions ..down> Data
+document *-right- hashEntry
+
+Data ..right> Array
+Data ..right> LinkedList
+Data ..right> DoubleLinkedList
+Data ..right> Queue
+Data ..right> Stack
+Data ..right> HashTable
+Data ..right> AVLTree
+
+document -[hidden]down-> Data
+Array -[hidden]down-> LinkedList
+LinkedList -[hidden]down-> DoubleLinkedList
+DoubleLinkedList -[hidden]down-> Queue
+Queue -[hidden]down-> Stack
+Stack -[hidden]down-> HashTable
+HashTable -[hidden]down-> AVLTree
+
+@enduml
